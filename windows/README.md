@@ -38,6 +38,11 @@ dotnet run --project src/CoolRetroTerm            # start it
 .\build.ps1 -SelfContained                        # the same, with the .NET runtime included
 ```
 
+The release workflow, `.github/workflows/release.yml`, builds the self-contained zip
+(`cool-retro-term-win-x64-standalone.zip`) on every push to `master` and puts it in the
+releases next to the Linux AppImage and the macOS DMG. In a fork, GitHub runs it only after
+the workflows have been enabled on the repository's Actions tab.
+
 ## Using it
 
 It starts PowerShell 7 if it is installed, otherwise Windows PowerShell, otherwise `cmd`.

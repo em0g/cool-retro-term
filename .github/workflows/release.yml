@@ -83,12 +83,43 @@ jobs:
           name: cool-retro-term-dmg
           path: ./release/*
 
+  # The Windows port in windows/ (C#/.NET): tests the emulator, then builds a
+  # zip that brings the .NET runtime along, so it runs without installing anything.
+  build-windows:
+    name: Build (Windows, zip)
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test and build zip
+        shell: pwsh
+        run: |
+          ./windows/build.ps1 -SelfContained
+
+      - name: Collect artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release | Out-Null
+          Move-Item windows/dist/*.zip release/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cool-retro-term-windows
+          path: ./release/*
+
   release:
     name: Create Release
     runs-on: ubuntu-22.04
     needs:
       - build-appimage
       - build-dmg
+      - build-windows
     steps:
       - uses: actions/checkout@v4
         with:
@@ -104,6 +135,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: cool-retro-term-dmg
+          path: ./release
+
+      - name: Download Windows zip
+        uses: actions/download-artifact@v4
+        with:
+          name: cool-retro-term-windows
           path: ./release
 
       - name: Update rolling tag
