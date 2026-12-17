@@ -1,5 +1,8 @@
 name: Release
 
+# This fork releases only the Windows port in windows/. The Linux and macOS
+# builds of upstream cool-retro-term are released by upstream.
+
 on:
   workflow_dispatch:
   push:
@@ -13,76 +16,6 @@ permissions:
   contents: write
 
 jobs:
-  build-appimage:
-    name: Build (Linux, AppImage)
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-
-      - name: Install build deps
-        run: |
-          sudo apt update
-          sudo apt install -y build-essential rsync wget
-
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: 6.10.0
-          dir: ..
-          modules: qt5compat qtshadertools
-          setup-python: false
-          cache: true
-
-      - name: Build AppImage
-        run: |
-          ./scripts/build-appimage.sh
-
-      - name: Collect artifact
-        run: |
-          mkdir -p release
-          mv ./*.AppImage release/
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: cool-retro-term-appimage
-          path: ./release/*
-
-  build-dmg:
-    name: Build (macOS, DMG)
-    runs-on: macos-14
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: 6.10.*
-          modules: qt5compat qtshadertools
-          setup-python: true
-          python-version: '3.11'
-          cache: true
-
-      - name: Build DMG
-        run: |
-          JOBS="$(sysctl -n hw.ncpu)"
-          ./scripts/build-dmg.sh
-
-      - name: Collect artifact
-        run: |
-          mkdir -p release
-          mv ./*.dmg release/
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: cool-retro-term-dmg
-          path: ./release/*
-
   # The Windows port in windows/ (C#/.NET): tests the emulator, then builds a
   # zip that brings the .NET runtime along, so it runs without installing anything.
   build-windows:
@@ -117,25 +50,11 @@ jobs:
     name: Create Release
     runs-on: ubuntu-22.04
     needs:
-      - build-appimage
-      - build-dmg
       - build-windows
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Download AppImage
-        uses: actions/download-artifact@v4
-        with:
-          name: cool-retro-term-appimage
-          path: ./release
-
-      - name: Download DMG
-        uses: actions/download-artifact@v4
-        with:
-          name: cool-retro-term-dmg
-          path: ./release
 
       - name: Download Windows zip
         uses: actions/download-artifact@v4

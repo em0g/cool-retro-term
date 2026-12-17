@@ -39,9 +39,10 @@ dotnet run --project src/CoolRetroTerm            # start it
 ```
 
 The release workflow, `.github/workflows/release.yml`, builds the self-contained zip
-(`cool-retro-term-win-x64-standalone.zip`) on every push to `master` and puts it in the
-releases next to the Linux AppImage and the macOS DMG. In a fork, GitHub runs it only after
-the workflows have been enabled on the repository's Actions tab.
+(`cool-retro-term-win-x64-standalone.zip`) on every push to `master` and publishes it as the
+Rolling Release. It builds only the Windows port; the Linux and macOS versions are released
+by upstream. In a fork, GitHub runs it only after the workflows have been enabled on the
+repository's Actions tab.
 
 ## Using it
 
