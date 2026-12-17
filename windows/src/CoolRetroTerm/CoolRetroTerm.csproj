@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>cool-retro-term</AssemblyName>
+    <RootNamespace>CoolRetroTerm</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\icons\cool-retro-term.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Version>0.1.0</Version>
+    <Product>cool-retro-term for Windows</Product>
+    <Description>A terminal emulator that mimics old cathode tube screens (unofficial Windows port of cool-retro-term)</Description>
+    <Copyright>GPL-3.0-or-later. cool-retro-term (c) 2013-2026 Filippo Scognamiglio</Copyright>
+    <!-- WinForms dark mode is still marked experimental -->
+    <NoWarn>$(NoWarn);WFO5001;CA1416</NoWarn>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\shaders\*.vert;Assets\shaders\*.frag" LogicalName="shaders.%(Filename)%(Extension)" />
+    <!-- upstream's noise texture and fonts, used as they are in the repository (app/qml) -->
+    <EmbeddedResource Include="..\..\..\app\qml\images\allNoise512.png" LogicalName="images.allNoise512.png" />
+    <EmbeddedResource Include="Assets\icons\cool-retro-term.ico" LogicalName="icons.cool-retro-term.ico" />
+    <EmbeddedResource Include="Assets\icons\cool-retro-term-256.png" LogicalName="icons.cool-retro-term-256.png" />
+    <!-- The bundled fonts are loaded from files next to the program, as upstream ships them. -->
+    <None Include="..\..\..\app\qml\fonts\**\*" Link="fonts\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\..\gpl-3.0.txt" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
