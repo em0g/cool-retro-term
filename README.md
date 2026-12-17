@@ -1,3 +1,6 @@
+> **This fork adds an unofficial Windows port of cool-retro-term in [`windows/`](windows/README.md).**
+> It is not part of the upstream project; please report problems with it here, not upstream.
+
 # cool-retro-term
 
 |> Default Amber|C:\ IBM DOS|$ Default Green|
